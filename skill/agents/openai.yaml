@@ -1,0 +1,4 @@
+interface:
+  display_name: "Todoist Agent"
+  short_description: "Create, update, and review Todoist tasks"
+  default_prompt: "Use $todoist-agent to add a Todoist task for tomorrow afternoon."
