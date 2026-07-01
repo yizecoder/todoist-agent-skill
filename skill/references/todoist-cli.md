@@ -4,6 +4,8 @@ The bundled CLI is the stable interface for agents. It returns JSON and reads `T
 
 ## Subcommands
 
+- `quick-add`: Create a task through Todoist's official Quick Add parser. Required: `--text`. Optional: `--note`, `--reminder`, `--auto-reminder`, `--meta`, `--dry-run`.
+
 - `create`: Create a task. Required: `--content`. Optional: `--due-date`, `--due-datetime`, `--description`, `--priority`, `--project`, `--labels`, `--keywords`, `--auto-project`, `--auto-labels`, `--dry-run`.
 - `list`: List incomplete tasks. Default: `--scope today-overdue`. Other scopes: `today`, `week`, `all`.
 - `update`: Update a task by `--id`. Supports content, description, due date, due datetime, priority, labels, keywords, and project.
@@ -33,3 +35,8 @@ Examples:
 ## Labels and Keywords
 
 Use `--auto-labels` for normal task creation. Use `--keywords "AI,LangChain,文档"` when the user explicitly provides keywords. Keywords are added both as labels and as a `关键词：...` description line.
+
+## Official Todoist MCP
+
+Prefer https://ai.todoist.net/mcp for standard Todoist operations when the host Agent supports MCP. Use this CLI for workflow features and shell-based fallback.
+

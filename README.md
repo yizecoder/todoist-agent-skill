@@ -2,6 +2,28 @@
 
 Agent-friendly Todoist automation for creating, listing, updating, deleting, planning, reviewing, and extracting tasks.
 
+## Recommended Agent Routing
+
+If your Agent supports the official Todoist MCP, use the official MCP for standard Todoist operations first. This project is best treated as a workflow layer for custom planning, reviewing, labeling, Markdown export, chat-to-task extraction, and Agent-specific command examples.
+
+Official MCP endpoint:
+
+```text
+https://ai.todoist.net/mcp
+```
+
+Claude Code example:
+
+```bash
+claude mcp add --transport http todoist https://ai.todoist.net/mcp
+```
+
+Fallback order:
+
+```text
+Official Todoist MCP -> official Todoist CLI -> this repository CLI -> dry-run task drafts
+```
+
 ## What It Does
 
 - Create Todoist tasks from explicit fields.
@@ -35,6 +57,12 @@ $env:TODOIST_API_TOKEN="your_todoist_api_token"
 Do not commit `.env` or paste your token into chat.
 
 ## CLI Usage
+
+Quick add through Todoist's official parser:
+
+```bash
+python cli/todoist_agent.py quick-add --text "明天下午三点整理 AI 学习计划 #学习" --meta
+```
 
 Create a task:
 
@@ -109,3 +137,7 @@ The `opencode/commands` folder contains example commands. Adapt paths to your ow
 - If Todoist project creation hits account limits, the CLI falls back to Inbox or labels where possible.
 - The public version contains no personal task data, tokens, or company-specific APIs.
 
+
+## Claude Code
+
+Use the official Todoist MCP for standard operations when possible. Use `claude-code/CLAUDE.md` and `claude-code/commands/` when you want this repository's workflow commands such as `plan-day`, `review-day`, and `extract-actions`.

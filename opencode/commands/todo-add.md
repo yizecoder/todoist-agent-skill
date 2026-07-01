@@ -1,15 +1,9 @@
 # /todo-add
 
-Create a Todoist task using the repository CLI.
-
-Ask the agent to:
-
-1. Parse the user's request into explicit fields.
-2. Convert relative dates into ISO 8601 datetime.
-3. Run:
+Prefer the official Todoist MCP if configured. Otherwise use Todoist Quick Add through the repository CLI:
 
 ```bash
-python cli/todoist_agent.py create --content "<task>" --due-datetime "<iso_datetime>" --auto-project --auto-labels
+python cli/todoist_agent.py quick-add --text "<Todoist quick add text>" --meta
 ```
 
-Never print `TODOIST_API_TOKEN`.
+Use `create --auto-project --auto-labels` only when the task fields are already explicit.

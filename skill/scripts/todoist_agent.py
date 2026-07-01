@@ -406,6 +406,26 @@ def command_create(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_quick_add(args: argparse.Namespace) -> int:
+    payload: dict[str, Any] = {"text": require_content(args.text)}
+    if args.note:
+        payload["note"] = args.note
+    if args.reminder:
+        payload["reminder"] = args.reminder
+    if args.auto_reminder:
+        payload["auto_reminder"] = True
+    if args.meta:
+        payload["meta"] = True
+
+    if args.dry_run:
+        print_json({"dry_run": True, "payload": payload})
+        return 0
+
+    token = get_token()
+    result = api_request("POST", "/tasks/quick", token, payload)
+    print_json(result or {"created": True, "text": args.text})
+    return 0
+
 def command_list(args: argparse.Namespace) -> int:
     token = get_token()
     tz = ZoneInfo(args.timezone)
@@ -642,6 +662,16 @@ def build_parser() -> argparse.ArgumentParser:
     create_parser.add_argument("--dry-run", action="store_true")
     create_parser.set_defaults(func=command_create)
 
+    quick_parser = subparsers.add_parser(
+        "quick-add", help="Create a task through Todoist's official Quick Add parser."
+    )
+    quick_parser.add_argument("--text", required=True, help="Todoist Quick Add text.")
+    quick_parser.add_argument("--note", help="Optional note/comment content.")
+    quick_parser.add_argument("--reminder", help="Optional natural-language reminder.")
+    quick_parser.add_argument("--auto-reminder", action="store_true")
+    quick_parser.add_argument("--meta", action="store_true", help="Return Todoist parsing metadata.")
+    quick_parser.add_argument("--dry-run", action="store_true")
+    quick_parser.set_defaults(func=command_quick_add)
     list_parser = subparsers.add_parser("list", help="List incomplete tasks.")
     list_parser.add_argument(
         "--scope",
@@ -705,3 +735,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

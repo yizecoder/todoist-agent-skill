@@ -5,7 +5,7 @@ description: Manage Todoist tasks through a bundled Python CLI. Use when the use
 
 # Todoist Agent
 
-Use the bundled CLI at `scripts/todoist_agent.py` to operate Todoist. Never ask the user to paste the Todoist API token into chat. Read it from `TODOIST_API_TOKEN`.
+Prefer the official Todoist MCP for standard Todoist operations when it is configured. Use the bundled CLI at `scripts/todoist_agent.py` for workflow-layer behavior such as planning, reviewing, labels, Markdown export, and chat-to-task extraction. Never ask the user to paste the Todoist API token into chat. Read it from `TODOIST_API_TOKEN`.
 
 ## Workflow
 
@@ -17,6 +17,12 @@ Use the bundled CLI at `scripts/todoist_agent.py` to operate Todoist. Never ask 
 The CLI expects explicit dates. Do not pass Chinese relative dates such as `明天` or `周五前` directly to Todoist.
 
 ## Commands
+
+Quick add through Todoist's official parser:
+
+```bash
+python scripts/todoist_agent.py quick-add --text "明天下午三点整理 AI 学习计划 #学习" --meta
+```
 
 Create a task:
 
@@ -48,6 +54,12 @@ Extract action items from chat text as dry-run JSON:
 python scripts/todoist_agent.py extract-actions --text "明天要做：整理 AI 学习计划"
 ```
 
+## Routing Priority
+
+1. Official MCP available: use it for standard Todoist create/list/update/delete operations.
+2. Local CLI available: use this bundled CLI for workflow-layer behavior and fallback task operations.
+3. No write-capable backend: produce dry-run task drafts and ask the user to configure access.
+
 ## Behavior Rules
 
 - Use `--auto-project` when the user does not specify a project and the task can be classified.
@@ -59,3 +71,4 @@ python scripts/todoist_agent.py extract-actions --text "明天要做：整理 AI
 - Do not print or store `TODOIST_API_TOKEN`.
 
 For CLI details and field conventions, read `references/todoist-cli.md` only when needed.
+
